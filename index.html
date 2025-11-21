@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Almoloya de Alquisiras - Sitio Turístico</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+    
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        header {
+            background-color: #2c5530;
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 40px;
+            margin-right: 10px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            justify-content: flex-end;
+        }
+
+        nav li {
+            margin-left: 1.5rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #a8d5ba;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .banner {
+            height: 400px;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('https://i.ytimg.com/vi/xQpw3v0i198/maxresdefault.jpg?sqp=-oaymwEmCIAKENAF8quKqQMa8AEB-AH-CYAC0AWKAgwIABABGGUgZShSMA8=&rs=AOn4CLA0q9hXz2eVlceBwbg4mNMRf_e43g') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-bottom: 2rem;
+        }
+
+        .banner-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .banner-content p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+       
+        section {
+            padding: 3rem 0;
+        }
+
+        section:nth-child(even) {
+            background-color: #f0f0f0;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #2c5530;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: #2c5530;
+            margin: 10px auto;
+        }
+
+        
+        .history-content {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .history-text {
+            flex: 1;
+        }
+
+        .history-image {
+            flex: 1;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .history-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .dishes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .dish-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .dish-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .dish-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .dish-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .dish-card:hover .dish-image img {
+            transform: scale(1.05);
+        }
+
+        .dish-info {
+            padding: 1.5rem;
+        }
+
+        .dish-info h3 {
+            margin-bottom: 0.5rem;
+            color: #2c5530;
+        }
+
+        .places {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .place-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .place-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .place-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .place-info {
+            padding: 1.5rem;
+        }
+
+        .place-info h3 {
+            margin-bottom: 0.5rem;
+            color: #2c5530;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #2c5530;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            text-decoration: none;
+            margin-top: 1rem;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #1e3a22;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            border-radius: 8px;
+            overflow: hidden;
+            height: 200px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background-color: #2c5530;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #1e3a22;
+        }
+
+        .confirmation-message {
+            display: none;
+            background-color: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 4px;
+            margin-top: 1rem;
+            text-align: center;
+        }
+
+    
+        footer {
+            background-color: #2c5530;
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .social-links {
+            margin: 1rem 0;
+        }
+
+        .social-links a {
+            color: white;
+            margin: 0 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+
+            nav ul {
+                margin-top: 1rem;
+                justify-content: center;
+            }
+
+            nav li {
+                margin: 0 0.5rem;
+            }
+
+            .banner-content h1 {
+                font-size: 2rem;
+            }
+
+            .history-content {
+                flex-direction: column;
+            }
+
+            .gallery {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
+            .banner {
+                height: 300px;
+            }
+
+            .dishes, .places {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <span>Almoloya de Alquisiras</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#historia">Historia</a></li>
+                    <li><a href="#gastronomia">Gastronomía</a></li>
+                    <li><a href="#lugares">Lugares</a></li>
+                    <li><a href="#galeria">Galería</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+   
+    <section id="inicio" class="banner">
+        <div class="banner-content">
+            <div>
+                <h1>Almoloya de Alquisiras</h1>
+                <p>Descubre la belleza y tradición de este encantador municipio mexiquense</p>
+            </div>
+        </div>
+    </section>
+
+   
+    <section id="historia">
+        <div class="container">
+            <h2>Historia de Almoloya de Alquisiras</h2>
+            <div class="history-content">
+                <div class="history-text">
+                    <p>Almoloya de Alquisiras fue habitada por diversas culturas indígenas, incluyendo los matlatzincas, cohuixcas, náhuas y purépechas. Estos pueblos rendían tributo a la Triple Alianza de Tenochtitlan, Tacuba y Texcoco. La región es conocida por su abundancia de agua, lo que se refleja en su nombre, que proviene del náhuatl: "atl" (agua), "molo" (manar) y "yan" (lugar), interpretándose como "lugar donde mana el agua"</p>
+                    <p>El 9 de febrero de 1825 se constituyó como municipio, siendo uno de los más antiguos del Estado de México. A lo largo de su historia, ha mantenido sus tradiciones y costumbres, conservando un rico patrimonio cultural.</p>
+
+                </div>
+                <div class="history-image">
+                    <img src="https://estadodemexico.com.mx/wp-content/uploads/2021/12/almoloya-de-alquisiras-localiza-ubicacion-2.png" alt="Vista de Almoloya de Alquisiras">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gastronomia">
+        <div class="container">
+            <h2>Gastronomía Local</h2>
+            <div class="dishes">
+                <div class="dish-card">
+                    <div class="dish-image">
+                        <img src="https://adnoticias.mx/wp-content/uploads/2022/07/almoloya-de-alquisiras-6.jpg" alt="Tamales">
+                    </div>
+                    <div class="dish-info">
+                        <h3>Tamales o Cesos</h3>
+                        <p>Son conocidos como tamalitos de carne o cesos, envueltos en hojas de maíz.</p>
+                          <p>Estos tamalitos son tardiciones de Almoloya de Alquisiras ya que son muy riquisimos.</p>
+                    </div>
+                </div>
+                <div class="dish-card">
+                    <div class="dish-image">
+                        <img src="https://tse3.mm.bing.net/th/id/OIP.tlk_-f-RHFrbX50IVCiGrAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Barbacoa">
+                    </div>
+                    <div class="dish-info">
+                        <h3>Barbacoa</h3>
+                        <p>Carne de borrego cocida lentamente en hoyo bajo tierra, acompañada de consomé y salsa.</p>
+                    </div>
+                </div>
+                <div class="dish-card">
+                    <div class="dish-image">
+                        <img src="https://th.bing.com/th/id/R.6552b46c4026c9483e61805e8781a854?rik=3Dt3U9JRRMyydw&pid=ImgRaw&r=0" alt="Mole">
+                    </div>
+                    <div class="dish-info">
+                        <h3>Tostadas de pata</h3>
+                        <p>Exquisitas tostadas de pata.</p>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 2rem;">
+            </div>
+        </div>
+    </section>
+
+    <section id="lugares">
+        <div class="container">
+            <h2>Lugares para Visitar</h2>
+            <div class="places">
+                <div class="place-card">
+                    <div class="place-image">
+                        <img src="https://horariodemisas.com.mx/wp-content/uploads/2022/06/parroquia-san-pedro-apostol-almoloya-de-alquisiras.jpg" alt="Templo de San Pedro">
+                    </div>
+                    <div class="place-info">
+                        <h3>Templo de San Pedro</h3>
+                        <p>Hermosa iglesia del siglo XVI con arquitectura colonial, ubicada en el centro del municipio.</p>
+                    </div>
+                </div>
+                <div class="place-card">
+                    <div class="place-image">
+                        <img src="https://i.ytimg.com/vi/N2oTCJ_O73Q/maxresdefault.jpg" alt="Cascada El Salto">
+                    </div>
+                    <div class="place-info">
+                        <h3>Cascada El Salto</h3>
+                        <p>Impresionante caída de agua rodeada de vegetación, ideal para el ecoturismo y días de campo.</p>
+                    </div>
+                </div>
+                <div class="place-card">
+                    <div class="place-image">
+                        <img src="https://th.bing.com/th/id/OIP.KfoxhJkSflJ54sfaEbiZgwHaFj?w=227&h=180&c=7&r=0&o=7&pid=1.7&rm=3" alt="Mercado Municipal">
+                    </div>
+                    <div class="place-info">
+                        <h3>Ojo de Agua</h3>
+                        <p>El Ojo de Agua se encuentra en Almoloya de Alquisiras, un municipio en el Estado de México. Es una poza natural de aguas cristalinas que corren desde el Nevado de Toluca, y es un lugar popular para nadar y disfrutar de la naturaleza.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="galeria">
+        <div class="container">
+            <h2>Galería</h2>
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="https://th.bing.com/th/id/R.4f57a1e4b1447cc87638f0555216402f?rik=SER0WaNDs8ZMCA&riu=http%3a%2f%2f2.bp.blogspot.com%2f-9KIi5OW1Qbs%2fUIn5OJMnczI%2fAAAAAAAAAm4%2fTM8uyCwDn0M%2fs1600%2fPanor%c3%a1mica.jpg&ehk=02PRUYm70AYIF%2fGAcpusfpZnw%2bpTqFvi1nyXOnfNS5s%3d&risl=&pid=ImgRaw&r=0" alt="Paisaje de Almoloya">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.ytimg.com/vi/qtBqBYIP6zw/maxresdefault.jpg" alt="Fiesta tradicional">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.ytimg.com/vi/Jjw03TKCUoU/hqdefault.jpg" alt="Artesanías">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://tse3.mm.bing.net/th/id/OIP.6mlqh8aCmmunLBKDzNTxsQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Calles típicas">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://img.lamudi.com.mx/eyJidWNrZXQiOiJwcmQtbGlmdWxsY29ubmVjdC1iYWNrZW5kLWIyYi1pbWFnZXMiLCJrZXkiOiJpbmdlc3Rlci9iNDQ3YzE3Yi1kMTQ2LTNkNjEtOTYwNC01MTc3Njk1ZDgxNWYvMWM4NjYwYTE1ZjcyZTcyODQ5NWViY2M0ODZiNTlmYThiNGJmMDdhNzEzODJlNTNhYTVmZTIyNTUxMjNmZDEyZS5qcGVnIiwiYnJhbmQiOiJMQU1VREkiLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjkwMCwiaGVpZ2h0Ijo2NTAsImZpdCI6ImNvdmVyIn19fQ==" alt="Naturaleza">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://tse1.mm.bing.net/th/id/OIP.TfJI19QwYRW847xYFP_2tAHaFZ?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Arquitectura local">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto">
+        <div class="container">
+            <h2>Contacto</h2>
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Nombre:</label>
+                        <input type="text" id="name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Correo electrónico:</label>
+                        <input type="email" id="email" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Mensaje:</label>
+                        <textarea id="message" class="form-control" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Enviar mensaje</button>
+                </form>
+                <div id="confirmationMessage" class="confirmation-message">
+                    ¡Gracias por tu mensaje! Te contactaremos pronto.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <footer>
+        <div class="container footer-content">
+            <p>&copy; 2023 Almoloya de Alquisiras - Todos los derechos reservados</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p>Sitio desarrollado para promover el turismo local</p>
+        </div>
+    </footer>
+
+    <script>
+       
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+
+            
+            document.getElementById('confirmationMessage').style.display = 'block';
+            
+        
+            document.getElementById('contactForm').reset();
+            
+            
+            setTimeout(function() {
+                document.getElementById('confirmationMessage').style.display = 'none';
+            }, 5000);
+        });
+
+     
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
